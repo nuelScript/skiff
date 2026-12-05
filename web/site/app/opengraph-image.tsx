@@ -67,7 +67,7 @@ export default async function Image() {
           }}
         >
           <div>Small boat, your own water.</div>
-          <div>useskiff.xyz</div>
+          <div>tryskiff.xyz</div>
         </div>
       </div>
     ),

@@ -1,12 +1,12 @@
 #!/bin/sh
 # Skiff CLI installer — puts the `skiff` command on your machine (macOS or Linux):
 #
-#   curl -fsSL https://useskiff.xyz/cli | sh
+#   curl -fsSL https://tryskiff.xyz/cli | sh
 #
 # Prefer Go (any platform)?  go install github.com/nuelScript/skiff@latest
 #
 # This installs the CLI you use from your laptop. To stand up the Skiff platform
-# on a server, use https://useskiff.xyz/install instead.
+# on a server, use https://tryskiff.xyz/install instead.
 set -eu
 
 REPO="nuelScript/skiff"

@@ -15,7 +15,7 @@ export function baseOptions(): BaseLayoutProps {
       ),
       url: '/',
     },
-    links: [{ text: 'useskiff.xyz', url: siteUrl, external: true }],
+    links: [{ text: 'tryskiff.xyz', url: siteUrl, external: true }],
     githubUrl: `https://github.com/${gitConfig.user}/${gitConfig.repo}`,
   };
 }

@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   // The docs moved to their own subdomain; old links land on the same page there.
   async redirects() {
     return [
-      { source: "/docs", destination: "https://docs.useskiff.xyz", permanent: true },
-      { source: "/docs/:slug*", destination: "https://docs.useskiff.xyz/:slug*", permanent: true },
+      { source: "/docs", destination: "https://docs.tryskiff.xyz", permanent: true },
+      { source: "/docs/:slug*", destination: "https://docs.tryskiff.xyz/:slug*", permanent: true },
     ];
   },
   async headers() {

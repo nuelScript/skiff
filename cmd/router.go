@@ -23,7 +23,7 @@ func newRouterCmd() *cobra.Command {
 		Short: "Run the edge router (subdomain routing + auto HTTPS) — runs on the server",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if domain == "" {
-				return fmt.Errorf("--domain is required (e.g. --domain useskiff.xyz)")
+				return fmt.Errorf("--domain is required (e.g. --domain tryskiff.xyz)")
 			}
 			home, _ := os.UserHomeDir()
 			if panelPointer == "" {

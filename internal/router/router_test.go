@@ -18,19 +18,19 @@ import (
 )
 
 func TestSubFor(t *testing.T) {
-	rt := &Router{Domains: []string{"useskiff.xyz", "example.com"}}
+	rt := &Router{Domains: []string{"tryskiff.xyz", "example.com"}}
 	cases := []struct {
 		host    string
 		wantSub string
 		wantOK  bool
 	}{
-		{"useskiff.xyz", "", true},                        // apex
-		{"useskiff.xyz:443", "", true},                    // apex with port
-		{"dash.useskiff.xyz", "dash", true},               // reserved subdomain
+		{"tryskiff.xyz", "", true},                        // apex
+		{"tryskiff.xyz:443", "", true},                    // apex with port
+		{"dash.tryskiff.xyz", "dash", true},               // reserved subdomain
 		{"blog.example.com", "blog", true},                // second served domain
-		{"api.staging.useskiff.xyz", "api.staging", true}, // multi-label sub
+		{"api.staging.tryskiff.xyz", "api.staging", true}, // multi-label sub
 		{"unknown.com", "", false},                        // not a served domain
-		{"notuseskiff.xyz", "", false},                    // suffix match but not a subdomain
+		{"nottryskiff.xyz", "", false},                    // suffix match but not a subdomain
 	}
 	for _, c := range cases {
 		t.Run(c.host, func(t *testing.T) {
@@ -44,8 +44,8 @@ func TestSubFor(t *testing.T) {
 
 func TestHostOnly(t *testing.T) {
 	cases := map[string]string{
-		"dash.useskiff.xyz":     "dash.useskiff.xyz",
-		"dash.useskiff.xyz:443": "dash.useskiff.xyz",
+		"dash.tryskiff.xyz":     "dash.tryskiff.xyz",
+		"dash.tryskiff.xyz:443": "dash.tryskiff.xyz",
 		"localhost:8080":        "localhost",
 	}
 	for in, want := range cases {
@@ -101,26 +101,26 @@ func TestCertAllowedOnlyForServedNames(t *testing.T) {
 	_ = os.WriteFile(domains, []byte(`{"shop.example.org":"shop"}`), 0o644)
 	sleeping := filepath.Join(dir, "sleeping.json")
 	_ = os.WriteFile(sleeping, []byte(`{"napper":["c1"]}`), 0o644)
-	rt := &Router{Domains: []string{"useskiff.xyz", "1-2-3-4.sslip.io"}, DomainsFile: domains, SleepFile: sleeping}
+	rt := &Router{Domains: []string{"tryskiff.xyz", "1-2-3-4.sslip.io"}, DomainsFile: domains, SleepFile: sleeping}
 	rt.routeTable = map[string][]int{"shop": {1}}
 	rt.routeAt = time.Now().Add(time.Hour)
 
 	for host, want := range map[string]bool{
-		"useskiff.xyz":                   true,
-		"www.useskiff.xyz":               true,
-		"dash.useskiff.xyz":              true,
+		"tryskiff.xyz":                   true,
+		"www.tryskiff.xyz":               true,
+		"dash.tryskiff.xyz":              true,
 		"status.1-2-3-4.sslip.io":        true,
-		"mx.useskiff.xyz":                true,
-		"shop.useskiff.xyz":              true,
+		"mx.tryskiff.xyz":                true,
+		"shop.tryskiff.xyz":              true,
 		"shop.1-2-3-4.sslip.io":          true,
-		"napper.useskiff.xyz":            true,
+		"napper.tryskiff.xyz":            true,
 		"shop.example.org":               true,
-		"xh9yvr6ula0i8yhl.useskiff.xyz":  false,
-		"www.www.zzq1.dash.useskiff.xyz": false,
-		"www.shop.useskiff.xyz":          false,
+		"xh9yvr6ula0i8yhl.tryskiff.xyz":  false,
+		"www.www.zzq1.dash.tryskiff.xyz": false,
+		"www.shop.tryskiff.xyz":          false,
 		"mx.1-2-3-4.sslip.io":            false,
 		"other.example.org":              false,
-		"useskiff.xyz.attacker.example":  false,
+		"tryskiff.xyz.attacker.example":  false,
 	} {
 		if got := rt.certAllowed(host); got != want {
 			t.Errorf("certAllowed(%q) = %v, want %v", host, got, want)

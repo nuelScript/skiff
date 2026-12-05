@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Skiff's Waterline palette, the same tokens as useskiff.xyz: hull green, off-white topsides, a copper accent. */
+/* Skiff's Waterline palette, the same tokens as tryskiff.xyz: hull green, off-white topsides, a copper accent. */
 :root {
   --color-fd-background: #f6f8f5;
   --color-fd-foreground: #12302c;

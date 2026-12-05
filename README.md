@@ -36,7 +36,7 @@ $ skiff deploy
 macOS / Linux:
 
 ```bash
-curl -fsSL https://useskiff.xyz/cli | sh
+curl -fsSL https://tryskiff.xyz/cli | sh
 ```
 
 Or with Homebrew: `brew install nuelScript/tap/skiff`.
@@ -115,7 +115,7 @@ platform in the browser:
   management too.
 - **Backups and encryption** — volumes are backed up daily too, every restore can be
   undone, and stored secrets are encrypted. See the
-  [guide](https://docs.useskiff.xyz/backups).
+  [guide](https://docs.tryskiff.xyz/backups).
 - **Object storage** — S3-compatible buckets, with a file browser in the dashboard.
 - **Email forwarding** — point a domain's MX at your server and send
   `hello@yourdomain.com` to any inbox, catch-all included.
@@ -217,16 +217,16 @@ One command on a fresh Ubuntu/Debian box sets up the whole platform — Docker, 
 edge router (`:80`/`:443` with automatic HTTPS), and the web console:
 
 ```bash
-curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com
+curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com
 ```
 
 Point `*.example.com` at the box, open `https://dash.example.com`, and log in with
 the setup key it prints. The full walkthrough is in the
-[self-hosting guide](https://docs.useskiff.xyz/self-hosting).
+[self-hosting guide](https://docs.tryskiff.xyz/self-hosting).
 
 A Mac works too (a Mac mini, say): run the same command as your own user, with
 Docker already running. It sets up launchd agents instead of systemd services;
-see [self-hosting on a Mac](https://docs.useskiff.xyz/self-hosting#on-a-mac).
+see [self-hosting on a Mac](https://docs.tryskiff.xyz/self-hosting#on-a-mac).
 
 Prefer the CLI? `skiff server setup user@host` bootstraps Docker on a box so you
 can `skiff deploy` to it over SSH.

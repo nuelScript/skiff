@@ -22,7 +22,7 @@ const description =
   "A self-hosted deployment platform. Build, deploy and manage your apps on your own infrastructure, with automatic HTTPS, managed databases and backups, without piecing together separate tools.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://useskiff.xyz"),
+  metadataBase: new URL("https://tryskiff.xyz"),
   title: {
     default: title,
     template: "%s — Skiff",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "self-hosted PaaS",
     "open source",
   ],
-  authors: [{ name: "Skiff", url: "https://useskiff.xyz" }],
+  authors: [{ name: "Skiff", url: "https://tryskiff.xyz" }],
   creator: "Skiff",
   publisher: "Skiff",
   alternates: {
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://useskiff.xyz",
+    url: "https://tryskiff.xyz",
     siteName: "Skiff",
     type: "website",
     locale: "en_US",
@@ -88,7 +88,7 @@ const jsonLd = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Linux, macOS",
   description,
-  url: "https://useskiff.xyz",
+  url: "https://tryskiff.xyz",
   isAccessibleForFree: true,
   license: "https://opensource.org/license/mit",
   offers: {
@@ -99,7 +99,7 @@ const jsonLd = {
   author: {
     "@type": "Organization",
     name: "Skiff",
-    url: "https://useskiff.xyz",
+    url: "https://tryskiff.xyz",
   },
 };
 

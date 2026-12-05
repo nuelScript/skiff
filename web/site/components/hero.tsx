@@ -9,7 +9,7 @@ import { DOCS_URL } from "@/lib/site";
 
 gsap.registerPlugin(useGSAP);
 
-const INSTALL = "curl -fsSL useskiff.xyz/install | sh -s -- --domain example.com";
+const INSTALL = "curl -fsSL tryskiff.xyz/install | sh -s -- --domain example.com";
 
 const LOG: { text: string; tone?: string }[] = [
   { text: "$ skiff deploy", tone: "text-fg" },

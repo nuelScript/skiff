@@ -18,7 +18,7 @@ const (
 	updateRepo       = "nuelScript/skiff"
 	updateInterval   = 24 * time.Hour
 	updateCheckCmd   = "__update-check"
-	updateInstallCmd = "curl -fsSL https://useskiff.xyz/cli | sh"
+	updateInstallCmd = "curl -fsSL https://tryskiff.xyz/cli | sh"
 )
 
 type updateInfo struct {
