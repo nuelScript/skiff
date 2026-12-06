@@ -1,8 +1,8 @@
 import { createGetUrl } from 'fumadocs-core/source';
 
 export const appName = 'Skiff';
-export const siteUrl = 'https://useskiff.xyz';
-export const docsUrl = 'https://docs.useskiff.xyz';
+export const siteUrl = 'https://tryskiff.xyz';
+export const docsUrl = 'https://docs.tryskiff.xyz';
 export const docsRoute = '/';
 export const docsImageRoute = '/og';
 export const docsContentRoute = '/llms.mdx';

@@ -13,7 +13,7 @@ description: "One command turns a fresh Linux server into your own deploy platfo
 SSH into your server and run this as root — replace `example.com` with your domain:
 
 ```sh title="on your server"
-curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com
+curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com
 ```
 
 The installer:
@@ -39,6 +39,19 @@ A    example.com      <your-server-ip>    (optional — apex / marketing site)
 ```
 
 Certificates are issued automatically on the first HTTPS request, so there's nothing to configure — just wait for DNS to propagate (usually a few minutes).
+
+<Callout type="warn" title="Keep the wildcard off a domain you can't lose">
+
+With a wildcard record, every made-up name under your domain resolves to your server, and spammers use that: they put random subdomains of other people's domains in their links. Skiff refuses those names, but the domain still shows up in spam, and a block list such as Spamhaus can list it. Some registries then suspend a listed domain, taking every app on it offline.
+
+So put the wildcard on a domain used only for apps, apart from your company's main one, or list each name instead (`dash`, `www`, and one record per app). Either way, add records saying the domain sends no mail, so it can't be used as a sender either:
+
+```text title="dns"
+TXT  example.com          "v=spf1 -all"
+TXT  _dmarc.example.com   "v=DMARC1; p=reject"
+```
+
+</Callout>
 
 ## First login
 
@@ -83,7 +96,7 @@ Then restart Skiff with `systemctl restart skiff-router skiff-panel@7070`. Email
 Re-run the installer any time to update to the latest release. Your data, apps, and setup key are preserved — it swaps the binary and restarts the services:
 
 ```sh title="on your server"
-curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com
+curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com
 ```
 
 ## Troubleshooting
@@ -118,7 +131,7 @@ You'll need:
 Run the installer as your own user, not root and without `sudo`:
 
 ```sh title="on the Mac"
-curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com
+curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com
 ```
 
 It checks Docker, downloads the macOS binary (verified against the release checksums) into `~/.skiff/bin`, starts the two agents (`xyz.useskiff.router` and `xyz.useskiff.panel.7070`), and prints your DNS records and setup key. From there, [point your DNS](#point-your-dns) and sign in as above.
@@ -145,7 +158,7 @@ Not supported on a Mac yet: the panel updating itself from its own repository, `
 To remove Skiff, run the installer with `--uninstall`. It stops the agents and deletes the binary. Your apps keep running in Docker, and your data stays in `~/.skiff` until you delete it:
 
 ```sh title="on the Mac"
-curl -fsSL https://useskiff.xyz/install | sh -s -- --uninstall
+curl -fsSL https://tryskiff.xyz/install | sh -s -- --uninstall
 ```
 
 Check the agents and their logs:

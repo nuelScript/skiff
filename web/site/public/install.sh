@@ -2,7 +2,7 @@
 # Skiff installer — stands up the control plane (dashboard + edge router) on
 # this server. Run on a fresh Ubuntu/Debian box as root:
 #
-#   curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com
+#   curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com
 #
 # It installs Docker, the skiff binary, and systemd units for the router and
 # the control panel, then prints your dashboard URL and first-login key.
@@ -37,7 +37,7 @@ if [ "$os" = "Darwin" ]; then
 else
   [ "$(id -u)" = "0" ] || fail "run as root (try: sudo sh)"
 fi
-[ -n "$DOMAIN" ] || [ -n "$UNINSTALL" ] || fail "a domain is required: curl -fsSL https://useskiff.xyz/install | sh -s -- --domain example.com"
+[ -n "$DOMAIN" ] || [ -n "$UNINSTALL" ] || fail "a domain is required: curl -fsSL https://tryskiff.xyz/install | sh -s -- --domain example.com"
 
 arch="$(uname -m)"
 case "$arch" in
@@ -241,7 +241,7 @@ EOF
   on automatic login.
 
   Logs:   $skiff_dir/logs
-  Docs:   https://docs.useskiff.xyz/self-hosting
+  Docs:   https://docs.tryskiff.xyz/self-hosting
 EOF
   exit 0
 fi
@@ -345,5 +345,5 @@ cat <<EOF
   3. First login — you'll be asked for this setup key:
        $SETUP_KEY
 
-  Docs: https://docs.useskiff.xyz/self-hosting
+  Docs: https://docs.tryskiff.xyz/self-hosting
 EOF

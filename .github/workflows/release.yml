@@ -2,7 +2,7 @@ name: release
 
 # Push a version tag to build the dashboard into the binary, cross-compile the
 # Linux binaries, and publish them to a GitHub Release. The installer at
-# useskiff.xyz/install downloads the latest release's binary.
+# tryskiff.xyz/install downloads the latest release's binary.
 #
 #   git tag v0.1.0 && git push origin v0.1.0
 

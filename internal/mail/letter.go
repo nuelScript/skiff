@@ -37,7 +37,7 @@ var letterHTML string
 
 var letterTmpl = template.Must(template.New("letter").Parse(letterHTML))
 
-const markID = "skiff-mark@useskiff.xyz"
+const markID = "skiff-mark@tryskiff.xyz"
 
 // Send delivers a letter through the relay, from "Skiff".
 func (r *Relay) Send(ctx context.Context, to string, l Letter) error {

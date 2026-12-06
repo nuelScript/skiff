@@ -361,7 +361,7 @@ func releaseImage(eng *docker.Engine, cfg *config.Config, spec releaseSpec) erro
 	if cfg.Deploy.Isolation == "strong" {
 		if !eng.HasRuntime(docker.SandboxRuntime) {
 			ui.Fail("Strong isolation needs gVisor on the server")
-			return fmt.Errorf("install gVisor's runsc and register it with Docker, or turn strong isolation off; see https://docs.useskiff.xyz/backends#isolation")
+			return fmt.Errorf("install gVisor's runsc and register it with Docker, or turn strong isolation off; see https://docs.tryskiff.xyz/backends#isolation")
 		}
 		runtime = docker.SandboxRuntime
 	}

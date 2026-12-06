@@ -404,7 +404,7 @@ footer a { color:inherit }
 </section>{{end}}
 <h2>Recent incidents</h2>
 {{if .Events}}{{range .Events}}<div class="ev"><strong>{{.App}}</strong><span>{{.When}} · {{.Duration}}</span></div>{{end}}{{else}}<p class="empty">No incidents in the last 30 days.</p>{{end}}
-<footer><span>Updated {{.Updated}}</span><a href="https://useskiff.xyz">Powered by Skiff</a></footer>
+<footer><span>Updated {{.Updated}}</span><a href="https://tryskiff.xyz">Powered by Skiff</a></footer>
 </main>
 </body>
 </html>
