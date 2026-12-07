@@ -38,7 +38,7 @@ export default function Login({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <LogoMark className="mb-1 h-7 w-7" />
@@ -85,6 +85,12 @@ export default function Login({
           )}
         </CardContent>
       </Card>
+      <p className="text-muted-foreground mt-4 max-w-sm text-center text-xs">
+        The open-source Skiff deploy tool, signing in to this server only.{' '}
+        <a href="https://github.com/nuelScript/skiff" className="underline underline-offset-2">
+          Source
+        </a>
+      </p>
     </div>
   )
 }
